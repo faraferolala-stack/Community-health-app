@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Health Companion</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  // Initialize EmailJS with your User ID
+  emailjs.init("YOUR_EMAILJS_USER_ID"); // Replace with your EmailJS User ID
+</script>
+<style>
+/* ----- Global Styles ----- */
+body {font-family:'Roboto',sans-serif; margin:0; padding:0; background:#f5f7fa; color:#333;}
+header {background:linear-gradient(135deg,#00c6ff,#0072ff); color:white; text-align:center; padding:60px 20px; box-shadow:0 6px 10px rgba(0,0,0,0.2);}
+header h1{font-size:3em; margin-bottom:10px; letter-spacing:1px;}
+header p{font-size:1.3em; font-weight:400;}
+nav{display:flex; justify-content:center; background-color:#0072ff; flex-wrap:wrap;}
+nav a{color:white; padding:15px 30px; font-weight:bold; text-transform:uppercase; transition:0.3s; margin:5px; border-radius:5px;}
+nav a:hover{background-color:#005bb5;}
+section{padding:80px 20px; max-width:1100px; margin:auto;}
+h2{text-align:center; font-size:2.5em; margin-bottom:30px; color:#0072ff; position:relative;}
+h2::after{content:''; display:block; width:80px; height:4px; background:#00c6ff; margin:10px auto 0; border-radius:2px;}
+.card{background:white; padding:30px; margin:25px 0; border-radius:15px; box-shadow:0 8px 25px rgba(0,0,0,0.1); transition:transform 0.3s, box-shadow 0.3s;}
+.card:hover{transform:translateY(-7px); box-shadow:0 12px 30px rgba(0,0,0,0.15);}
+.button{background:#00c6ff; color:white; padding:14px 28px; border:none; border-radius:10px; font-weight:bold; cursor:pointer; transition:0.3s; font-size:1em; margin-top:10px;}
+.button:hover{background:#0072ff; transform:scale(1.05);}
+input, textarea, select{width:100%; padding:15px; margin:12px 0; border-radius:8px; border:1px solid #ccc; font-size:1em;}
+.tips li{margin:12px 0; font-size:1.2em; display:flex; align-items:center; gap:12px;}
+.tracker ul{list-style:none; padding-left:0;}
+.tracker li{background:linear-gradient(90deg,#00c6ff,#0072ff); color:white; margin:12px 0; padding:15px 20px; border-radius:10px; font-weight:bold; display:flex; align-items:center; gap:15px; transition:transform 0.2s;}
+.tracker li:hover{transform:scale(1.03);}
+footer{background:#0072ff; color:white; text-align:center; padding:30px 0; margin-top:40px; letter-spacing:1px;}
+.contact .card{max-width:600px; margin:auto;}
+@media screen and (max-width:768px){header h1{font-size:2.2em;} nav{flex-direction:column;}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Community Health Companion</h1>
+<p>Your AI Health Assistant for a Smarter, Healthier Community</p>
+</header>
+
+<nav>
+<a href="#about">About</a>
+<a href="#symptoms">Check Symptoms</a>
+<a href="#translator">Translate Advice</a>
+<a href="#tips">Daily Tips</a>
+<a href="#community">Community Tracker</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+<h2>About the App</h2>
+<div class="card">
+<p><i class="fas fa-heartbeat" style="color:#0072ff;"></i> <strong>Community Health Companion</strong> is your AI-powered assistant for community health. Check symptoms, translate doctor instructions, get daily tips, and monitor community trends.</p>
+</div>
+</section>
+
+<section id="symptoms">
+<h2>Check Your Symptoms</h2>
+<div class="card">
+<label><i class="fas fa-notes-medical" style="color:#00c6ff;"></i> Describe your symptoms:</label>
+<textarea id="symptomInput" rows="4" placeholder="e.g., headache, fever, tiredness"></textarea>
+<button class="button" onclick="checkSymptoms()">Analyze</button>
+<p id="symptomResult" style="margin-top:15px;font-weight:bold;"></p>
+</div>
+</section>
+
+<section id="translator">
+<h2>Translate Medical Advice</h2>
+<div class="card">
+<label><i class="fas fa-language" style="color:#00c6ff;"></i> Doctor's advice:</label>
+<textarea id="doctorText" rows="3" placeholder="Paste doctor instructions here"></textarea>
+<label>Translate to:</label>
+<select id="languageSelect">
+<option value="es">Spanish</option>
+<option value="ar">Arabic</option>
+<option value="fr">French</option>
+</select>
+<button class="button" onclick="translateAdvice()">Translate</button>
+<p id="translationResult" style="margin-top:15px;font-weight:bold;"></p>
+</div>
+</section>
+
+<section id="tips">
+<h2>Daily Health Tips</h2>
+<div class="card">
+<ul class="tips">
+<li><i class="fas fa-tint" style="color:#00c6ff;"></i> Drink at least 8 glasses of water daily.</li>
+<li><i class="fas fa-carrot" style="color:#ff8c00;"></i> Eat fresh fruits and vegetables every day.</li>
+<li><i class="fas fa-bed" style="color:#0072ff;"></i> Get 7-8 hours of sleep every night.</li>
+<li><i class="fas fa-hand-sparkles" style="color:#00c6ff;"></i> Wash hands regularly.</li>
+<li><i class="fas fa-running" style="color:#ff4500;"></i> Exercise for 30 minutes daily.</li>
+</ul>
+</div>
+</section>
+
+<section id="community">
+<h2>Community Health Tracker</h2>
+<div class="card tracker">
+<ul>
+<li><i class="fas fa-temperature-high"></i> Fever: 15 cases</li>
+<li><i class="fas fa-head-side-cough"></i> Headache: 12 cases</li>
+<li><i class="fas fa-bed"></i> Fatigue: 8 cases</li>
+</ul>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact Me</h2>
+<div class="card contact">
+<form id="contactForm">
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="email" id="email" placeholder="Your Email" required>
+<textarea id="message" rows="4" placeholder="Your Message" required></textarea>
+<button type="submit" class="button">Send Message</button>
+</form>
+</div>
+</section>
+
+<footer>
+<p>Community Health Companion &copy; 2025 | Made by Farida Ahmed</p>
+</footer>
+
+<script>
+// ----- Symptom Checker -----
+function checkSymptoms(){
+  let input=document.getElementById("symptomInput").value.toLowerCase();
+  let result="Please consult a doctor for accurate diagnosis.";
+  if(input.includes("fever")) result="🌡️ You may have an infection. Drink fluids and monitor your temperature.";
+  if(input.includes("headache")) result="🤕 You may need rest or hydration. If persistent, see a doctor.";
+  if(input.includes("tired")||input.includes("fatigue")) result="😴 Get adequate rest and eat nutritious food.";
+  document.getElementById("symptomResult").innerText=result;
+}
+
+// ----- Free Real Translation via Lingva Translate -----
+async function translateAdvice(){
+  const text=document.getElementById("doctorText").value;
+  const target=document.getElementById("languageSelect").value;
+
+  if(!text){ 
+    alert("Please enter text to translate"); 
+    return; 
+  }
+
+  try{
+    const response=await fetch(`https://lingva.ml/api/v1/auto/${target}/${encodeURIComponent(text)}`);
+    const data=await response.json();
+    document.getElementById("translationResult").innerText=data.translation;
+  }catch(err){
+    console.error(err);
+    document.getElementById("translationResult").innerText="Translation failed. Try again later.";
+  }
+}
+
+// ----- EmailJS Contact Form -----
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const templateParams={
+    from_name: document.getElementById("name").value,
+    from_email: document.getElementById("email").value,
+    message: document.getElementById("message").value
+  };
+  emailjs.send("YOUR_SERVICE_ID","YOUR_TEMPLATE_ID",templateParams)
+  .then(function(response){
+    alert("✅ Message sent successfully!");
+    document.getElementById("contactForm").reset();
+  }, function(error){
+    alert("❌ Failed to send message. Try again later.");
+    console.error(error);
+  });
+});
+</script>
+</body>
+</html>
